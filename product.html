@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | Gananika Collections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span id="announcementText">🎁 ON A ₹3,000 BILL – GET 1 DAILY WEAR KURTI FREE!</span></div>
+  <header class="site-header"><div class="nav wrap">
+    <a class="brand" href="index.html"><img src="images/IMG.jpeg" alt="Gananika Collections logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">Gananika <small>COLLECTIONS</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="navlinks" id="navLinks"><a href="index.html#home">Home</a><a href="index.html#collection">Shop Collection</a><a href="index.html#about">Our Story</a><a href="index.html#contact">Contact</a></nav>
+    <a class="button button-gold nav-cta" href="index.html#collection">Explore Collection</a>
+  </div></header>
+
+  <main class="wrap product-page">
+    <div class="breadcrumbs"><a href="index.html">Home</a> / <a href="index.html#collection">Collection</a> / <span id="crumbName">Product</span></div>
+    <div class="product-detail">
+      <div class="detail-image-wrap"><img id="detailImage" src="images/product-1.svg" alt="Product photo"><span class="image-note">Replace with your product photo</span></div>
+      <div class="detail-info">
+        <p class="eyebrow" id="detailCategory">GANANIKA COLLECTIONS</p>
+        <h1 id="detailName">Product name</h1>
+        <p class="detail-price" id="detailPrice">Price on request</p>
+        <p class="detail-copy" id="detailDescription">Add your product details in products.js.</p>
+        <div class="detail-rule"></div>
+        <label class="size-label">Select your size</label>
+        <div class="size-options" id="sizeOptions"><button>M</button><button>L</button><button>XL</button><button>XXL</button></div>
+        <p class="size-help">Available sizes: M to XXL. Please confirm availability before ordering.</p>
+        <a class="button button-green enquiry-button" id="whatsappButton" href="https://wa.me/917995597819" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <div class="product-points"><p>✓ Direct WhatsApp enquiry</p><p>✓ Ask us about availability and delivery</p><p>✓ Store offers available as per eligibility</p></div>
+      </div>
+    </div>
+    <section class="product-extra"><h2>Product information</h2><p>For fabric, care instructions, measurements and other product details, please contact us on WhatsApp.</p></section>
+    <section class="related"><div class="section-heading"><p class="eyebrow">MORE TO EXPLORE</p><h2>You may also like</h2></div><div class="product-grid" id="relatedGrid"></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><div><strong>Gananika Collections</strong><p>by Sravya</p></div><p>WhatsApp: +91 7995597819</p><small>© <span id="year"></span> Gananika Collections. All rights reserved.</small></div></footer>
+  <a class="whatsapp-float"
+   href="https://wa.me/917995597819"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat on WhatsApp">
+
+    <svg viewBox="0 0 16 16" width="38" height="38" fill="white">
+        <path d="M13.601 2.326A7.85 7.85 0 0 0 8.004 0C3.588 0 0 3.588 0 8.004c0 1.413.369 2.802 1.07 4.027L0 16l4.07-1.067a7.97 7.97 0 0 0 3.93 1.03h.004c4.415 0 8.004-3.588 8.004-8.004a7.95 7.95 0 0 0-2.407-5.633zM8.004 14.64a6.63 6.63 0 0 1-3.38-.925l-.243-.144-2.414.633.645-2.355-.158-.252a6.62 6.62 0 1 1 5.55 3.043zm3.633-4.962c-.199-.1-1.176-.58-1.358-.646-.182-.067-.314-.1-.447.1-.132.199-.513.646-.629.779-.116.132-.232.149-.43.05-.2-.1-.84-.31-1.6-.99-.592-.528-.992-1.18-1.108-1.379-.116-.199-.012-.306.087-.405.09-.09.2-.232.299-.348.1-.116.132-.199.199-.331.066-.133.033-.249-.017-.348-.05-.1-.447-1.077-.613-1.474-.162-.387-.326-.335-.447-.341l-.38-.007c-.133 0-.348.05-.53.249-.182.199-.695.679-.695 1.656s.712 1.922.811 2.055c.1.132 1.4 2.138 3.39 2.998.474.205.844.327 1.133.418.476.151.909.13 1.251.079.382-.057 1.176-.48 1.342-.944.166-.464.166-.861.116-.944-.05-.083-.182-.132-.38-.232z"/>
+    </svg>
+  </a>
+  <script src="products.js"></script><script src="app.js"></script><script src="product.js"></script>
+</body>
+</html>
