@@ -5,7 +5,7 @@
 
 
  
-const SHEET_URL = "https://docs.google.com/spreadsheets/d/17-zw6e2ArmKYHkyp8-QXu9wzZfFJzllluwKjWcnJyfw/edit?usp=sharing";
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTKrfWWG8H95a5THLr0dEn7KDfxDrTs8vR8ZbGscdfdLxGrWe7IVoaD1BWqkZzpnUxMpRwNq5yPjf7V/pub?gid=0&single=true&output=csv";
 
 const PRODUCTS = [];
 
