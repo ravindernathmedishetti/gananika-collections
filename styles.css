@@ -382,25 +382,40 @@ footer { background: var(--deep); color: #e9dfc8; padding: 30px 0; }
 @media (min-width: 801px) {
 
     .hero {
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        padding: 50px 6%;
+        gap: 40px;
     }
 
-    .hero-slider {
+    .hero > .hero-copy {
+        min-width: 0;
+    }
+
+    .hero > .hero-slider {
         position: relative;
+        display: block;
         width: 100%;
         max-width: 100%;
         min-width: 0;
-        height: 500px;
+        height: 550px;
         overflow: hidden;
+        isolation: isolate;
     }
 
-    .hero-slider .slides {
+    .hero-slider > .slides {
+        position: absolute;
+        top: 0;
+        left: 0;
         display: flex;
         width: 100%;
         height: 100%;
+        transition: transform .7s ease-in-out;
     }
 
-    .hero-slider .slides img {
+    .hero-slider > .slides > img {
+        display: block;
         flex: 0 0 100%;
         width: 100%;
         min-width: 100%;
