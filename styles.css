@@ -60,12 +60,43 @@ h1, h2 { font-family: "Playfair Display", serif; font-weight: 500; }
 .button-green:hover { background: #0b5942; }
 
 /* ===== Hero ===== */
-.hero { min-height: 490px; background: var(--dark); color: #fff; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; padding: 65px max(6vw, calc((100vw - 1180px) / 2)); gap: 40px; }
-.hero-copy { max-width: 560px; }
-.hero .eyebrow { color: var(--gold); }
-.hero h1 { font-size: clamp(42px, 5vw, 68px); line-height: 1.08; margin: 0 0 18px; }
-.hero h1 em, .story-inner h2 em { color: var(--gold); font-weight: 500; }
-.hero-copy > p:not(.eyebrow) { color: #e5e0d4; line-height: 1.8; margin-bottom: 28px; }
+
+.hero {
+    min-height: 490px;
+    background: var(--dark);
+    color: #fff;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    align-items: center;
+    padding: 65px max(6vw, calc((100vw - 1180px) / 2));
+    gap: 40px;
+}
+
+.hero-copy {
+    max-width: 560px;
+    min-width: 0;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.08;
+    margin: 0 0 18px;
+}
+
+.hero h1 em, .story-inner h2 em {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.hero-copy > p:not(.eyebrow) {
+    color: #e5e0d4;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
 
 /* Hero image slider */
 
@@ -74,7 +105,7 @@ h1, h2 { font-family: "Playfair Display", serif; font-weight: 500; }
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    height: 420px;
+    height: 500px;
     overflow: hidden;
     border: 1px solid var(--gold);
     border-radius: 6px;
@@ -91,20 +122,65 @@ h1, h2 { font-family: "Playfair Display", serif; font-weight: 500; }
 .slides img {
     display: block;
     width: 100%;
+    min-width: 100%;
+    max-width: 100%;
     height: 100%;
     flex: 0 0 100%;
     object-fit: contain;
     object-position: center;
 }
-.slides { display: flex; height: 100%; transition: transform .7s ease-in-out; }
-.slides img { width: 100%; height: 100%; flex: 0 0 100%; object-fit: cover; }
-.slider-prev, .slider-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(3,45,34,.75); color: var(--gold); border: none; padding: 12px 15px; cursor: pointer; font-size: 20px; z-index: 2; }
-.slider-prev { left: 10px; }
-.slider-next { right: 10px; }
-.slider-prev:hover, .slider-next:hover { background: var(--gold); color: var(--dark); }
-.slider-dots { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
-.slider-dots button { width: 10px; height: 10px; padding: 0; border: 1px solid var(--gold); border-radius: 50%; background: var(--dark); cursor: pointer; }
-.slider-dots button.active { background: var(--gold); }
+
+.slider-prev,
+.slider-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(3,45,34,.75);
+    color: var(--gold);
+    border: none;
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 2;
+}
+
+.slider-prev {
+    left: 10px;
+}
+
+.slider-next {
+    right: 10px;
+}
+
+.slider-prev:hover,
+.slider-next:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.slider-dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: var(--dark);
+    cursor: pointer;
+}
+
+.slider-dots button.active {
+    background: var(--gold);
+}
 
 /* ===== Collection ===== */
 .section { padding-top: 82px; padding-bottom: 90px; }
@@ -275,4 +351,29 @@ footer { background: var(--deep); color: #e9dfc8; padding: 30px 0; }
 
 .instagram-float:hover {
     transform: scale(1.1);
+}
+/* Mobile hero slider fix */
+
+@media (max-width: 800px) {
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 35px 15px;
+        gap: 25px;
+    }
+
+    .hero-slider {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: 450px;
+        overflow: hidden;
+    }
+
+    .slides img {
+        width: 100%;
+        min-width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
 }
