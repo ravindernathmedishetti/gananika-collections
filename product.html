@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Product details from Gananika Collections by Sravya. Choose your size (M to XXL) and enquire on WhatsApp.">
+  <meta name="theme-color" content="#063D2E">
   <title>Product | Gananika Collections</title>
+  <link rel="icon" href="images/logo.jpeg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -10,8 +13,8 @@
 <body>
   <div class="announcement"><span id="announcementText">🎁 ON A ₹3,000 BILL – GET 1 DAILY WEAR KURTI FREE!</span></div>
   <header class="site-header"><div class="nav wrap">
-    <a class="brand" href="index.html"><img src="images/IMG.jpeg" alt="Gananika Collections logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">Gananika <small>COLLECTIONS</small></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <a class="brand" href="index.html" aria-label="Gananika Collections home"><img src="images/logo.jpeg" alt="Gananika Collections logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">Gananika <small>COLLECTIONS</small></span></a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     <nav class="navlinks" id="navLinks"><a href="index.html#home">Home</a><a href="index.html#collection">Shop Collection</a><a href="index.html#about">Our Story</a><a href="index.html#contact">Contact</a></nav>
     <a class="button button-gold nav-cta" href="index.html#collection">Explore Collection</a>
   </div></header>
@@ -19,15 +22,15 @@
   <main class="wrap product-page">
     <div class="breadcrumbs"><a href="index.html">Home</a> / <a href="index.html#collection">Collection</a> / <span id="crumbName">Product</span></div>
     <div class="product-detail">
-      <div class="detail-image-wrap"><img id="detailImage" src="images/product-1.svg" alt="Product photo"><span class="image-note">Replace with your product photo</span></div>
+      <div class="detail-image-wrap"><img id="detailImage" alt=""></div>
       <div class="detail-info">
         <p class="eyebrow" id="detailCategory">GANANIKA COLLECTIONS</p>
         <h1 id="detailName">Product name</h1>
         <p class="detail-price" id="detailPrice">Price on request</p>
         <p class="detail-copy" id="detailDescription">Add your product details in products.js.</p>
         <div class="detail-rule"></div>
-        <label class="size-label">Select your size</label>
-        <div class="size-options" id="sizeOptions"><button>M</button><button>L</button><button>XL</button><button>XXL</button></div>
+        <p class="size-label" id="sizeLabel">Select your size</p>
+        <div class="size-options" id="sizeOptions" role="group" aria-labelledby="sizeLabel"><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button><button type="button" aria-pressed="false">XXL</button></div>
         <p class="size-help">Available sizes: M to XXL. Please confirm availability before ordering.</p>
         <a class="button button-green enquiry-button" id="whatsappButton" href="https://wa.me/917995597819" target="_blank" rel="noopener">Enquire on WhatsApp</a>
         <div class="product-points"><p>✓ Direct WhatsApp enquiry</p><p>✓ Ask us about availability and delivery</p><p>✓ Store offers available as per eligibility</p></div>

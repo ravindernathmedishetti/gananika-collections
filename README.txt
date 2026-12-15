@@ -1,12 +1,20 @@
 GANANIKA COLLECTIONS – STATIC WEBSITE
 
 HOW TO OPEN
-1. Extract this ZIP file.
-2. Open the gananika_collections_site folder.
-3. Double-click index.html to preview the website in your browser.
-4. Open the folder in VS Code to edit it.
+1. Open the gananika-collections folder.
+2. Double-click index.html to preview the website in your browser.
+3. Open the folder in VS Code to edit it.
 
-YOUR DETAILS ALREADY ADDED
+FILES
+- index.html    Home page (slider, collection, offers, story, contact)
+- product.html  Product detail page (size picker + WhatsApp enquiry)
+- products.js   YOUR PRODUCT LIST – edit this to add/change products
+- app.js        Shared behaviour (menu, slider, filters, search)
+- product.js    Product page behaviour
+- styles.css    All styling
+- images/       Logo (logo.jpeg), banners (banner1-4.jpeg), product photos
+
+STORE DETAILS ON THE SITE
 - Gananika Collections by Sravya
 - WhatsApp / Contact: +91 7995597819
 - Sizes M, L, XL and XXL
@@ -15,25 +23,26 @@ YOUR DETAILS ALREADY ADDED
 - Above ₹10,000: extra 5% discount
 
 LOGO
-Copy your logo image into the images folder and name it exactly:
-IMG.jpeg
-The HTML already looks for images/IMG.jpeg.
+The logo is images/logo.jpeg. Replace that file (same name) to change it.
 
-ADD YOUR REAL PRODUCTS
+ADD OR CHANGE PRODUCTS
 Open products.js. Each product has:
+- id           unique, lowercase, dashes instead of spaces (e.g. "blue-anarkali-kurti")
 - name
-- category
+- category     filter buttons are made from these automatically, so spell them consistently
 - price
-- image
+- image        e.g. "images/blue-kurti.jpeg"
 - description
 
-Replace the sample entries with your actual product details. Put your product photos in images/ and update each image path, for example:
-image: "images/blue-kurti.jpg"
+TIPS
+- Keep photos small: resize to about 1200px wide and compress to 150–250 KB each
+  (e.g. with squoosh.app or tinypng.com) so the site loads fast on mobile data.
+- Use portrait photos (4:5 shape) for products so they fill the cards neatly.
+- When the site is online, set og:image in index.html to the full image address
+  so WhatsApp shows a preview card when the link is shared.
 
 IMPORTANT
-- Product names, photos and prices currently shown are sample placeholders.
 - No cart, payment gateway, login, database or backend is included.
-- Product enquiry opens WhatsApp. The customer can select M, L, XL or XXL.
-- Offers are displayed as provided; confirm eligibility and terms with customers.
+- Product enquiry opens WhatsApp with the product name and chosen size.
 - Internet is required for Google Fonts and WhatsApp links.
 - Before publishing, test the WhatsApp number and all product photos.
