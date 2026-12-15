@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Gananika Collections by Sravya – explore kurtis and enquire on WhatsApp.">
+  <meta name="description" content="Gananika Collections by Sravya – kurtis and co-ord sets in sizes M to XXL. Browse the collection and enquire on WhatsApp.">
+  <meta name="theme-color" content="#063D2E">
   <title>Gananika Collections by Sravya</title>
+  <link rel="icon" href="images/logo.jpeg" type="image/jpeg">
+  <!-- Link preview for WhatsApp, Facebook, etc. Once the site is online, change og:image to the full address, e.g. https://yourdomain.com/images/logo.jpeg -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gananika Collections">
+  <meta property="og:title" content="Gananika Collections by Sravya">
+  <meta property="og:description" content="Kurtis and co-ord sets in sizes M to XXL. Browse the collection and enquire on WhatsApp.">
+  <meta property="og:image" content="images/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,10 +24,10 @@
   <header class="site-header">
     <div class="nav wrap">
       <a class="brand" href="index.html" aria-label="Gananika Collections home">
-        <img src="./images/logo.jpeg" alt="Gananika Collections logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <img src="images/logo.jpeg" alt="Gananika Collections logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
         <span class="brand-fallback">Gananika <small>COLLECTIONS</small></span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
       <nav class="navlinks" id="navLinks">
         <a href="#home">Home</a><a href="#collection">Shop Collection</a><a href="#about">Our Story</a><a href="#contact">Contact</a>
       </nav>
@@ -35,21 +43,17 @@
         <p>Discover beautiful styles at Gananika Collections by Sravya.</p>
         <a class="button button-gold" href="#collection">Explore the collection</a>
       </div>
-      <div class="hero-slider">
-
-    <div class="slides">
-        <img src="images/banner1.jpeg" alt="Kurti">
-        <img src="images/banner2.jpeg" alt="Cord Sets">
-        <img src="images/banner3.jpeg" alt="Cord sets">
-        <img src="images/banner4.jpeg" alt="Cord sets">
-    </div>
-
-    <button class="slider-prev" aria-label="Previous photo">&#10094;</button>
-    <button class="slider-next" aria-label="Next photo">&#10095;</button>
-
-    <div class="slider-dots"></div>
-
-    </div>
+      <div class="hero-slider" aria-roledescription="carousel" aria-label="Featured styles">
+        <div class="slides">
+          <img src="images/banner1.jpeg" alt="Kurti from Gananika Collections">
+          <img src="images/banner2.jpeg" alt="Co-ord set from Gananika Collections" loading="lazy">
+          <img src="images/banner3.jpeg" alt="Co-ord set in a different style" loading="lazy">
+          <img src="images/banner4.jpeg" alt="More co-ord sets from the collection" loading="lazy">
+        </div>
+        <button type="button" class="slider-prev" aria-label="Previous photo">&#10094;</button>
+        <button type="button" class="slider-next" aria-label="Next photo">&#10095;</button>
+        <div class="slider-dots"></div>
+      </div>
     </section>
 
     <section class="section wrap" id="collection">
@@ -59,8 +63,7 @@
         <p>Choose a style and send us an enquiry directly on WhatsApp.</p>
       </div>
       <div class="toolbar">
-        <div class="filters" id="filters">
-        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
         <input id="searchInput" class="search" type="search" placeholder="Search collection..." aria-label="Search collection">
       </div>
       <div class="product-grid" id="productGrid"></div>
@@ -73,7 +76,7 @@
         <div class="offer-cards">
           <div><strong>₹3,000</strong><span>bill value</span><p>Get 1 Daily Wear Kurti FREE</p></div>
           <div><strong>₹5,000</strong><span>bill value</span><p>Get 1 Branded Party Wear Kurti FREE</p></div>
-          <div><strong>₹10,000+</strong><span>bill value</span><p>Get an EXTRA 5% DISCOUNT</p></div>
+          <div><strong>₹10,000+</strong><span>bill value</span><p>On bills above ₹10,000, get an EXTRA 5% DISCOUNT</p></div>
         </div>
         <small>*Offers are as shared by the store. Please confirm offer eligibility on WhatsApp.</small>
       </div>
