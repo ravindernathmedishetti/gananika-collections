@@ -2,40 +2,87 @@
 // Every product needs a UNIQUE id (lowercase, use dashes instead of spaces).
 // Categories are created automatically as filter buttons on the home page,
 // so spell each category the same way every time (e.g. "Co-ord Sets").
-const PRODUCTS = [
-  {
-    id: "traditional-coord-set",
-    name: "Traditional Co-ord Set",
-    category: "Co-ord Sets",
-    price: "Enquire for price",
-    image: "images/product-1.jpeg",
-    description: "A traditional co-ord set from our latest collection. Message us on WhatsApp for fabric, colour options, price and availability."
-  },
-  {
-    id: "daily-wear-kurti",
-    name: "Daily Wear Kurti",
-    category: "Daily Wear",
-    price: "Enquire for price",
-    image: "images/product-2.jpeg",
-    description: "A comfortable kurti for everyday wear. Message us on WhatsApp for fabric, colour options, price and availability."
-  },
-  {
-    id: "daily-wear-coord-set",
-    name: "Daily Wear Co-ord Set",
-    category: "Co-ord Sets",
-    price: "Enquire for price",
-    image: "images/product-3.jpeg",
-    description: "An easy co-ord set for daily wear. Message us on WhatsApp for fabric, colour options, price and availability."
-  }
 
-  // To add a product, put a comma after the last } above and copy this template:
-  // {
-  //   id: "party-wear-kurti",
-  //   name: "Party Wear Kurti",
-  //   category: "Party Wear",
-  //   price: "₹1,499",
-  //   image: "images/party-wear-kurti.jpeg",
-  //   description: "Describe the fabric, work, colour and care here."
-  // }
-];
+
+ 
+const SHEET_URL = "PASTE_YOUR_GOOGLE_SHEET_CSV_URL";
+
+const PRODUCTS = [];
+
+function convertDriveLink(url) {
+    if (!url) return "";
+
+    const match =
+        url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+        url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+    if (match) {
+        return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+    }
+
+    return url;
+}
+
+async function loadProducts() {
+    const response = await fetch(SHEET_URL, {
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error("Unable to load products");
+    }
+
+    const csv = await response.text();
+
+    const result = Papa.parse(csv, {
+        header: true,
+        skipEmptyLines: "greedy",
+        transformHeader: h => h.trim().toLowerCase()
+    });
+
+    const catalogue = result.data
+        .filter(row =>
+            row.id &&
+            row.name &&
+            row.price?.trim() &&
+            Number.isFinite(Number(row.price)) &&
+            Number(row.price) > 0
+        )
+        .map(row => ({
+            id: row.id.trim(),
+            name: row.name.trim(),
+            category: row.category?.trim() || "",
+            price: "₹" + Number(row.price)
+                .toLocaleString("en-IN"),
+            image: convertDriveLink(row.image?.trim()),
+            description: row.description || "",
+            sizes: (row.sizes || "M,L,XL,XXL")
+                .split(",")
+                .map(s => s.trim())
+                .filter(Boolean),
+            status: row.status?.trim() || "Available"
+        }));
+
+    PRODUCTS.splice(0, PRODUCTS.length, ...catalogue);
+
+    console.log("Products loaded:", PRODUCTS);
+
+    return PRODUCTS;
+}
+
+const productsReady = loadProducts();
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        c => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[c]
+    );
+}
+
 const SHOP_WHATSAPP = "917995597819";
