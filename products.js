@@ -5,7 +5,7 @@
 
 
  
-const SHEET_URL = "PASTE_YOUR_GOOGLE_SHEET_CSV_URL";
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/17-zw6e2ArmKYHkyp8-QXu9wzZfFJzllluwKjWcnJyfw/edit?usp=sharing";
 
 const PRODUCTS = [];
 
