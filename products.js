@@ -39,11 +39,6 @@ async function loadProducts() {
         skipEmptyLines: "greedy",
         transformHeader: h => h.trim().toLowerCase()
     });
- console.log("Raw CSV Data:", csv);
-console.log("Column Headers:", result.meta.fields);
-console.log("Total Rows:", result.data.length);
-console.table(result.data);
-console.log("Parsing Errors:", result.errors);
 
     const catalogue = result.data
         .filter(row =>
