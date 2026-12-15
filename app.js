@@ -40,18 +40,54 @@ function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+
 function productCard(p) {
-  const url = `product.html?id=${encodeURIComponent(p.id)}`;
-  return `<article class="product-card">
-    <a class="product-photo" href="${url}">
-      <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy">
-      <span class="product-tag">${escapeHTML(p.category)}</span>
-    </a>
-    <h3><a href="${url}">${escapeHTML(p.name)}</a></h3>
-    <p class="product-meta">Available sizes: M to XXL</p>
-    <div class="product-actions"><span class="price-text">${escapeHTML(p.price)}</span><a class="small-link" href="${url}">VIEW DETAILS</a></div>
-  </article>`;
+    return `
+    <article class="product-card">
+
+        <a class="product-photo"
+           href="product.html?id=${encodeURIComponent(p.id)}">
+
+            <img src="${escapeHTML(p.image)}"
+                 alt="${escapeHTML(p.name)}"
+                 loading="lazy">
+
+            <span class="product-tag">
+                ${escapeHTML(p.category)}
+            </span>
+
+        </a>
+
+        <h3>
+            <a href="product.html?id=${encodeURIComponent(p.id)}">
+                ${escapeHTML(p.name)}
+            </a>
+        </h3>
+
+        <p class="product-meta">
+            Available sizes: ${escapeHTML(p.sizes.join(", "))}
+        </p>
+
+        <p class="product-meta">
+            ${escapeHTML(p.status)}
+        </p>
+
+        <div class="product-actions">
+
+            <span class="price-text">
+                ${escapeHTML(p.price)}
+            </span>
+
+            <a class="small-link"
+               href="product.html?id=${encodeURIComponent(p.id)}">
+                VIEW DETAILS
+            </a>
+
+        </div>
+
+    </article>`;
 }
+
 
 /* ----- Collection grid, filters and search (home page) ----- */
 const grid = document.getElementById("productGrid");
