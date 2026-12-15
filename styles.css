@@ -192,3 +192,37 @@ footer { background: var(--deep); color: #e9dfc8; padding: 30px 0; }
   html { scroll-behavior: auto; }
   .slides, .product-photo img { transition: none; }
 }
+/* Instagram Floating Button */
+
+.instagram-float {
+    position: fixed;
+    right: 22px;
+    bottom: 96px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(
+        45deg,
+        #FEDA75,
+        #FA7E1E,
+        #D62976,
+        #962FBF,
+        #4F5BD5
+    );
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    box-shadow: 0 4px 15px #0003;
+    transition: transform 0.3s ease;
+}
+
+.instagram-float svg {
+    width: 32px;
+    height: 32px;
+}
+
+.instagram-float:hover {
+    transform: scale(1.1);
+}
