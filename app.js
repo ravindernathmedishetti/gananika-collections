@@ -89,7 +89,18 @@ if (grid && typeof PRODUCTS !== "undefined") {
   }
 
   search?.addEventListener("input", render);
-  render();
+
+grid.textContent = "Loading collections...";
+
+productsReady
+    .then(() => {
+        render();
+    })
+    .catch(error => {
+        console.error("Product loading failed:", error);
+        grid.textContent = "Unable to load collections.";
+    });
+}
 }
 
 /* ----- Hero image slider (home page) ----- */
