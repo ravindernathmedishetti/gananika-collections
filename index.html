@@ -38,6 +38,26 @@
         <a href="#home">Home</a><a href="#collection">Shop Collection</a><a href="#about">Our Story</a><a href="#contact">Contact</a>
       </nav>
       <a class="button button-gold nav-cta" href="#collection">Explore Collection</a>
+      <button type="button"
+        class="cart-toggle"
+        onclick="openCart()"
+        aria-label="Open enquiry cart">
+
+    <svg viewBox="0 0 24 24"
+         width="26"
+         height="26"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7">
+
+        <path d="M4 7h16l1 14H3L4 7z"/>
+        <path d="M8 9V6a4 4 0 0 1 8 0v3"/>
+
+    </svg>
+
+    <span id="cartCount">0</span>
+
+</button>
     </div>
   </header>
 
@@ -141,9 +161,75 @@
     <svg viewBox="0 0 16 16" width="38" height="38" fill="white">
         <path d="M13.601 2.326A7.85 7.85 0 0 0 8.004 0C3.588 0 0 3.588 0 8.004c0 1.413.369 2.802 1.07 4.027L0 16l4.07-1.067a7.97 7.97 0 0 0 3.93 1.03h.004c4.415 0 8.004-3.588 8.004-8.004a7.95 7.95 0 0 0-2.407-5.633zM8.004 14.64a6.63 6.63 0 0 1-3.38-.925l-.243-.144-2.414.633.645-2.355-.158-.252a6.62 6.62 0 1 1 5.55 3.043zm3.633-4.962c-.199-.1-1.176-.58-1.358-.646-.182-.067-.314-.1-.447.1-.132.199-.513.646-.629.779-.116.132-.232.149-.43.05-.2-.1-.84-.31-1.6-.99-.592-.528-.992-1.18-1.108-1.379-.116-.199-.012-.306.087-.405.09-.09.2-.232.299-.348.1-.116.132-.199.199-.331.066-.133.033-.249-.017-.348-.05-.1-.447-1.077-.613-1.474-.162-.387-.326-.335-.447-.341l-.38-.007c-.133 0-.348.05-.53.249-.182.199-.695.679-.695 1.656s.712 1.922.811 2.055c.1.132 1.4 2.138 3.39 2.998.474.205.844.327 1.133.418.476.151.909.13 1.251.079.382-.057 1.176-.48 1.342-.944.166-.464.166-.861.116-.944-.05-.083-.182-.132-.38-.232z"/>
     </svg>
+    <!-- Enquiry Cart Overlay -->
+
+<div id="cartOverlay"
+     class="cart-overlay"
+     onclick="closeCart()">
+</div>
+
+
+<!-- Enquiry Cart Panel -->
+
+<aside id="cartPanel"
+       class="cart-panel"
+       aria-label="Enquiry cart">
+
+    <div class="cart-header">
+
+        <h2>Enquiry Cart</h2>
+
+        <button type="button"
+                onclick="closeCart()"
+                aria-label="Close cart">
+            &times;
+        </button>
+
+    </div>
+
+    <div id="cartItems"
+         class="cart-items">
+    </div>
+
+    <div class="cart-footer">
+
+        <div class="cart-total">
+
+            <strong>Estimated Total</strong>
+
+            <strong id="cartTotal">₹0</strong>
+
+        </div>
+
+        <p class="cart-note">
+            Final price and availability will be
+            confirmed on WhatsApp.
+        </p>
+
+        <button type="button"
+                id="cartEnquiryButton"
+                class="cart-enquiry-button"
+                onclick="sendCartEnquiry()">
+
+            Enquire All on WhatsApp
+
+        </button>
+
+        <button type="button"
+                class="cart-continue"
+                onclick="closeCart()">
+
+            Continue Shopping
+
+        </button>
+
+    </div>
+
+</aside>
 </a>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="products.js"></script>
+  <script src="cart.js"></script>
   <script src="app.js"></script>
   
 </body>
