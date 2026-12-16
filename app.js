@@ -95,56 +95,107 @@ function escapeHTML(value) {
 
 }
 
-
-/* ----- Product cards ----- */
-
 function productCard(p) {
 
-  return `
+    const soldOut =
+        (p.status || "").trim().toLowerCase()
+        === "sold out";
+
+    return `
+
     <article class="product-card">
 
-      <a class="product-photo"
-         href="product.html?id=${encodeURIComponent(p.id)}">
-
-        <img src="${escapeHTML(p.image)}"
-             alt="${escapeHTML(p.name)}"
-             loading="lazy">
-
-        <span class="product-tag">
-          ${escapeHTML(p.category)}
-        </span>
-
-      </a>
-
-      <h3>
-        <a href="product.html?id=${encodeURIComponent(p.id)}">
-          ${escapeHTML(p.name)}
-        </a>
-      </h3>
-
-      <p class="product-meta">
-        Available sizes:
-        ${escapeHTML((p.sizes || []).join(", "))}
-      </p>
-
-      <p class="product-meta">
-        ${escapeHTML(p.status || "Available")}
-      </p>
-
-      <div class="product-actions">
-
-        <span class="price-text">
-          ${escapeHTML(p.price)}
-        </span>
-
-        <a class="small-link"
+        <a class="product-photo"
            href="product.html?id=${encodeURIComponent(p.id)}">
-          VIEW DETAILS
+
+            <img src="${escapeHTML(p.image)}"
+                 alt="${escapeHTML(p.name)}"
+                 loading="lazy">
+
+            <span class="product-tag">
+                ${escapeHTML(p.category)}
+            </span>
+
+            ${soldOut ? `
+                <span class="sold-out-badge">
+                    SOLD OUT
+                </span>
+            ` : ""}
+
         </a>
 
-      </div>
+        <h3>
+            <a href="product.html?id=${encodeURIComponent(p.id)}">
+                ${escapeHTML(p.name)}
+            </a>
+        </h3>
 
-    </article>`;
+        <p class="product-meta">
+            Available sizes:
+            ${escapeHTML((p.sizes || []).join(", "))}
+        </p>
+
+        <p class="product-meta">
+            ${escapeHTML(p.status || "Available")}
+        </p>
+
+        <div class="product-actions">
+
+            <span class="price-text">
+                ${escapeHTML(p.price)}
+            </span>
+
+            <a class="small-link"
+               href="product.html?id=${encodeURIComponent(p.id)}">
+
+                VIEW DETAILS
+
+            </a>
+
+        </div>
+
+        ${!soldOut ? `
+
+            <div class="product-cart-controls">
+
+                <select class="cart-size-select"
+                        aria-label="Select product size">
+
+                    <option value="">
+                        Select Size
+                    </option>
+
+                    ${(p.sizes || []).map(size => `
+
+                        <option value="${escapeHTML(size)}">
+                            ${escapeHTML(size)}
+                        </option>
+
+                    `).join("")}
+
+                </select>
+
+                <button type="button"
+                        class="add-cart-button"
+                        data-cart-id="${escapeHTML(p.id)}">
+
+                    + Add to Enquiry
+
+                </button>
+
+            </div>
+
+        ` : `
+
+            <button class="add-cart-button" disabled>
+                Sold Out
+            </button>
+
+        `}
+
+    </article>
+
+    `;
 
 }
 
@@ -405,3 +456,27 @@ if (heroSlider) {
   }
 
 }
+/* ===== Add to enquiry cart event ===== */
+
+document.addEventListener("click", event => {
+
+    const button =
+        event.target.closest("[data-cart-id]");
+
+    if (!button) return;
+
+    const product = PRODUCTS.find(
+        p => p.id === button.dataset.cartId
+    );
+
+    if (!product) return;
+
+    const card =
+        button.closest(".product-card");
+
+    const size =
+        card?.querySelector(".cart-size-select")?.value;
+
+    addToCart(product, size);
+
+});
