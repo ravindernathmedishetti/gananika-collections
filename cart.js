@@ -250,27 +250,27 @@ function renderCart() {
                     )}
                 </strong>
 
-                <div class="cart-quantity">
+               <div class="cart-quantity">
 
-                    <button onclick="changeCartQuantity(${index}, -1)">
-                        −
-                    </button>
+    <button type="button"
+        onclick="event.preventDefault(); event.stopPropagation(); changeCartQuantity(${index}, -1)">
+        −
+    </button>
 
-                    <span>${item.quantity}</span>
+    <span>${item.quantity}</span>
 
-                    <button onclick="changeCartQuantity(${index}, 1)">
-                        +
-                    </button>
+    <button type="button"
+        onclick="event.preventDefault(); event.stopPropagation(); changeCartQuantity(${index}, 1)">
+        +
+    </button>
 
-                </div>
+</div>
 
-                <button class="cart-remove"
-                    onclick="removeCartItem(${index})">
-                    Remove
-                </button>
-
-            </div>
-
+<button type="button"
+    class="cart-remove"
+    onclick="event.preventDefault(); event.stopPropagation(); removeCartItem(${index})">
+    Remove
+</button>
         </div>
 
     `).join("");
