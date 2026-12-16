@@ -426,18 +426,24 @@ footer { background: var(--deep); color: #e9dfc8; padding: 30px 0; }
     }
 }
 
-/* Remove click highlight from social media buttons */
+/* Remove mobile tap highlight from social buttons */
 
 .instagram-float,
-.whatsapp-float {
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
+.whatsapp-float,
+.instagram-float *,
+.whatsapp-float * {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none;
     -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
 }
 
+.instagram-float:active,
+.whatsapp-float:active,
 .instagram-float:focus:not(:focus-visible),
 .whatsapp-float:focus:not(:focus-visible) {
-    outline: none;
+    outline: none !important;
 }
 
 .instagram-float svg,
