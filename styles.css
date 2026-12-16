@@ -425,3 +425,22 @@ footer { background: var(--deep); color: #e9dfc8; padding: 30px 0; }
         object-position: center;
     }
 }
+
+/* Remove click highlight from social media buttons */
+
+.instagram-float,
+.whatsapp-float {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.instagram-float:focus:not(:focus-visible),
+.whatsapp-float:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.instagram-float svg,
+.whatsapp-float svg {
+    pointer-events: none;
+}
