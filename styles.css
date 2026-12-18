@@ -1740,7 +1740,12 @@ body.cart-open {
 
 /* ----- Home page: offers adapt to how many there are ----- */
 .offer-cards {
-    grid-template-columns: repeat(var(--columns, 3), 1fr);
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+}
+
+.offer-cards > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .offer-cards span:empty {
@@ -2010,6 +2015,11 @@ body.cart-open {
     }
 
     .detail-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    /* Offers: one card per row on phones, however many are in the sheet */
+    .offer-cards {
         grid-template-columns: 1fr;
     }
 
