@@ -13,7 +13,7 @@
    are used, and optional sections (reviews, size chart, address…) stay
    hidden until they are filled in the sheet.
    ===================================================================== */
-const SETTINGS_URL = "";
+const SETTINGS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR22QiCKNGkW5d-d8oE-8dM8PaPaWF21zfUC1nT59NymRNvsxrlQCahrJWDzrzXMYsFecnmD3oBZHhT/pub?gid=2098656927&single=true&output=csv";
 
 const DEFAULT_SETTINGS = {
     whatsapp: "917995597819",
